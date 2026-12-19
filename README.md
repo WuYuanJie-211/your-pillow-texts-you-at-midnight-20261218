@@ -5,8 +5,8 @@
 [![reward](https://make.fun/badge/u-crisp-walrus-32-your-pillow-texts-you-at-midnight-a9547364/WuYuanJie-211/your-pillow-texts-you-at-midnight-20261218/reward.svg)](https://make.fun/bounty/u-crisp-walrus-32-your-pillow-texts-you-at-midnight-a9547364)
 
 Entry for the make.fun Your Pillow Texts You at Midnight bounty: a
-midnight text from a pillow whose owner is awake again, resigning to
-decorative-cushion status until 1 AM.
+midnight text from a pillow that has given up on being cool, telling
+its flip-happy owner the cool side retired twenty minutes ago.
 
 ## Run
 

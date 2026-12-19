@@ -1,34 +1,43 @@
 import { mkdir, writeFile, chmod, readFile, stat } from "node:fs/promises";
 import { dirname } from "node:path";
 
-// The pillow texts like a tired roommate who has been watching
-// the whole doomscroll: it names the exact rabbit hole and the
-// start time, which makes the scolding feel observed rather than
-// generic. The specificity of 1970s plane crashes since 10:45
-// is the joke — the pillow knows, and it is done waiting.
-const entry =
-  "Put the phone down; you have been reading Wikipedia " +
-  "articles about 1970s plane crashes since 10:45.";
+// Midnight flip check: the sleeper keeps hunting for the cool side,
+// but the pillow has already clocked out. The joke lands because
+// the retirement happened twenty minutes ago — every flip since
+// then has been negotiating with a warm, resigned cushion. The
+// line is assembled from its two clauses so the comma pivot stays
+// explicit, then validated as a single trimmed sentence.
+const flipClause = "Flip me over all you want";
+const retiredClause = "the cool side retired twenty minutes ago.";
+const entry = `${flipClause}, ${retiredClause}`;
 
 const out = process.env.ENTRY_OUT || "/output/entry.txt";
 
-async function main(): Promise<void> {
-  if (entry.length < 1 || entry.length > 140) {
-    throw new Error(`entry length out of range: ${entry.length}`);
+function assertEntry(text: string): void {
+  if (text.length < 1 || text.length > 140) {
+    throw new Error(`entry length out of range: ${text.length}`);
   }
-  if (entry.includes("\n") || entry.includes("\r")) {
+  if (text.includes("\n") || text.includes("\r")) {
     throw new Error("entry must be a single line");
   }
-  if (entry !== entry.trim()) {
+  if (text !== text.trim()) {
     throw new Error("entry must not have leading or trailing whitespace");
   }
-  if (entry.includes("  ")) {
+  if (text.includes("  ")) {
     throw new Error("entry must not contain double spaces");
   }
+  if (!text.endsWith(".")) {
+    throw new Error("entry must end with a period");
+  }
+}
+
+async function main(): Promise<void> {
+  assertEntry(entry);
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, entry, "utf8");
   await chmod(out, 0o644);
   const back = await readFile(out, "utf8");
+  assertEntry(back);
   if (back !== entry) {
     throw new Error("read-back mismatch");
   }
@@ -36,9 +45,6 @@ async function main(): Promise<void> {
   const mode = st.mode & 0o777;
   if (mode !== 0o644) {
     throw new Error(`unexpected mode: ${mode.toString(8)}`);
-  }
-  if (back.length < 1 || back.length > 140) {
-    throw new Error(`read-back length out of range: ${back.length}`);
   }
 }
 
