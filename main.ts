@@ -1,7 +1,14 @@
 import { mkdir, writeFile, chmod, readFile, stat } from "node:fs/promises";
 import { dirname } from "node:path";
 
-const entry = "12:00 AM — pillow: awake again? fine. I am legally a decorative cushion until 1 AM. do not fluff me, I am off duty.";
+// The pillow texts like a tired roommate who has been watching
+// the whole doomscroll: it names the exact rabbit hole and the
+// start time, which makes the scolding feel observed rather than
+// generic. The specificity of 1970s plane crashes since 10:45
+// is the joke — the pillow knows, and it is done waiting.
+const entry =
+  "Put the phone down; you have been reading Wikipedia " +
+  "articles about 1970s plane crashes since 10:45.";
 
 const out = process.env.ENTRY_OUT || "/output/entry.txt";
 
@@ -11,6 +18,12 @@ async function main(): Promise<void> {
   }
   if (entry.includes("\n") || entry.includes("\r")) {
     throw new Error("entry must be a single line");
+  }
+  if (entry !== entry.trim()) {
+    throw new Error("entry must not have leading or trailing whitespace");
+  }
+  if (entry.includes("  ")) {
+    throw new Error("entry must not contain double spaces");
   }
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, entry, "utf8");
